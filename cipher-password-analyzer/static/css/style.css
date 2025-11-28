@@ -1,0 +1,225 @@
+:root {
+    --bg-main: #02070b;
+    --panel: rgba(2, 18, 25, 0.9);
+    --neon-green: #34ff8a;
+    --neon-yellow: #ffee58;
+    --neon-red: #ff4d6d;
+    --grid: rgba(52, 255, 138, 0.05);
+}
+
+body {
+    font-family: "Share Tech Mono", monospace;
+    background: var(--bg-main);
+    color: #d6ffe4;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.matrix-bg {
+    background-image: linear-gradient(120deg, rgba(9, 54, 32, 0.6), rgba(3, 10, 20, 0.95)),
+        radial-gradient(circle at top, rgba(52, 255, 138, 0.1), transparent 55%);
+}
+
+.matrix-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(0deg, var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.scanline {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 2px, transparent 4px);
+    mix-blend-mode: screen;
+    opacity: 0.08;
+    pointer-events: none;
+    animation: scan 8s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+.terminal-shell {
+    position: relative;
+    z-index: 2;
+}
+
+.console-header {
+    text-transform: uppercase;
+    letter-spacing: 0.15rem;
+}
+
+.sys-indicator {
+    font-size: 0.9rem;
+    color: var(--neon-green);
+    text-transform: lowercase;
+}
+
+.glitch-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--neon-green);
+    letter-spacing: 0.3rem;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-title::before,
+.glitch-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.glitch-title::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--neon-yellow);
+    animation: glitch 2s infinite linear;
+}
+
+.glitch-title::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--neon-red);
+    animation: glitch 1.5s infinite linear reverse;
+}
+
+@keyframes glitch {
+    0% {
+        clip-path: inset(0 0 90% 0);
+    }
+    50% {
+        clip-path: inset(20% 0 40% 0);
+    }
+    100% {
+        clip-path: inset(60% 0 0 0);
+    }
+}
+
+.text-neon {
+    color: var(--neon-green);
+}
+
+.mini-log {
+    font-size: 0.85rem;
+    letter-spacing: 0.2rem;
+}
+
+.card {
+    border-radius: 1.5rem;
+}
+
+.terminal-card {
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(52, 255, 138, 0.3);
+    box-shadow: 0 0 25px rgba(52, 255, 138, 0.2);
+}
+
+.neon-border {
+    position: relative;
+}
+
+.neon-border::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(120deg, rgba(52, 255, 138, 0.6), rgba(28, 116, 255, 0.4));
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.prompt {
+    background: transparent;
+    color: var(--neon-green);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terminal-input {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #d6ffe4;
+}
+
+.terminal-input:focus {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 0 0.25rem rgba(52, 255, 138, 0.2);
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.toggle-btn {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.toggle-icon::before {
+    display: inline-block;
+    content: "👁️";
+    font-size: 1.3rem;
+}
+
+.panel {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.live-preview {
+    min-height: 70px;
+    font-size: 1rem;
+    letter-spacing: 0.1rem;
+}
+
+.progress {
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.3s ease, background-color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+
+.credits-panel {
+    border: 1px solid rgba(52, 255, 138, 0.2);
+    color: #9fffbf;
+}
+
+.hacker-list li {
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+.text-success {
+    color: var(--neon-green) !important;
+}
+
+.text-warning {
+    color: var(--neon-yellow) !important;
+}
+
+.text-danger {
+    color: var(--neon-red) !important;
+}
+
